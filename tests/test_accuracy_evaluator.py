@@ -36,5 +36,32 @@ class TestAccuracyEvaluator(unittest.TestCase):
             calculate_metrics([1, 0], [1])
 
 
+
 if __name__ == "__main__":
     unittest.main()
+
+
+
+    def test_evaluate_dataset(self):
+        from src.face_recognition.accuracy_evaluator import evaluate_dataset
+
+        ground_truth = {
+            "photo1.jpg": {"bride": 1, "groom": 0},
+            "photo2.jpg": {"bride": 0, "groom": 1},
+            "photo3.jpg": {"bride": 1, "groom": 1},
+            "photo4.jpg": {"bride": 0, "groom": 0},
+        }
+
+        predictions = {
+            "photo1.jpg": {"bride": 1, "groom": 0},
+            "photo2.jpg": {"bride": 0, "groom": 1},
+            "photo3.jpg": {"bride": 1, "groom": 0},
+            "photo4.jpg": {"bride": 0, "groom": 0},
+        }
+
+        result = evaluate_dataset(ground_truth, predictions)
+
+        self.assertEqual(result["bride"]["accuracy"], 1.0)
+        self.assertEqual(result["groom"]["accuracy"], 0.75)
+        self.assertEqual(result["bride"]["precision"], 1.0)
+        self.assertEqual(result["groom"]["recall"], 0.5)
