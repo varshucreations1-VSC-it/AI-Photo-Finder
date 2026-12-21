@@ -1,0 +1,24 @@
+Tag version
+v0.1.0
+ Copy
+Release title
+
+AI Photo Finder v0.1.0 – Initial Prototype
+
+Description
+
+Initial development release of AI Photo Finder.
+
+Features:
+- YuNet face detection
+- SFace face recognition
+- Multi-face photo search
+- Manual face selection
+- Bride and groom search
+- HTML photo gallery
+- Search statistics
+- Automated tests
+  
+  Release options
+- Select the latest commit on your default branch.
+- Keep this release as a pre-release if the software is not production-ready.
