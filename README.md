@@ -1,4 +1,4 @@
-# AI Photo Finder
+# AI Photo Finder.
 
 AI Photo Finder is an open-source photo discovery platform designed to help users find photographs containing a particular person's face.
 
