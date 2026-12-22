@@ -52,3 +52,46 @@ representative validation photographs.
 
 Never publish customer photographs,
 reference face images or biometric embeddings.
+
+
+
+## Automated Accuracy Evaluation
+
+AI Photo Finder includes an automated accuracy evaluation framework.
+
+### Components
+
+- Ground-truth CSV loader
+- Prediction format validation
+- Accuracy calculation
+- Precision calculation
+- Recall calculation
+- F1-score calculation
+- JSON accuracy report generator
+
+### Running Tests
+
+Run the complete test suite:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+### Running the Evaluation
+
+The evaluation runner expects:
+
+- `tests/data/ground_truth.csv`
+- `output/predictions.json`
+
+Run:
+
+```bash
+python -m src.face_recognition.run_accuracy_evaluation
+```
+
+### Important
+
+The evaluation framework must be connected to real AI predictions before its metrics represent actual face-recognition performance.
+
+Sample test data is not evidence of real-world accuracy.
